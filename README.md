@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/logo.jpg" width="96"></p>
+<p align="center"><img src="app_runtime_icon.ico" width="96"></p>
 <h1 align="center">KeyboardStreamDeck</h1>
 <p align="center">
   <a href="#features">Features</a> •
@@ -10,7 +10,7 @@
 
 <p align="center">Turn any secondary USB keyboard into a customizable Stream Deck<br>for Windows — without interfering with your main keyboard</p>
 
-![](docs/images/readme-main-image.jpg)
+![](docs/images/readme-main-image.png)
 
 ## Features
 
