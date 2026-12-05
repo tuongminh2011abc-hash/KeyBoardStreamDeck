@@ -67,6 +67,20 @@ Turn any secondary USB keyboard (such as an external numpad, a spare mechanical 
 
 ## 3. How It Works
 
+```mermaid
+flowchart LR
+    A["🎹 Primary Keyboard"] --> B["Windows HID Driver"] --> C["Normal Typing (No Conflict)"]
+    D["⌨️ Secondary USB Keyboard"] --> E["WinUSB Driver (Zadig)"]
+    E --> F["WinUsbHidReader\n(Raw HID Reports)"]
+    F --> G["HidKeyMap\n(Key Mapping)"]
+    G --> H["MacroExecutionEngine\n(Short/Long Press & Modes)"]
+    H --> I["⚡ SendInput\n(Hotkeys & Text)"]
+    H --> J["🖥 Win32 APIs\n(Clipboard, Mic, Window)"]
+    H --> K["🎥 OBS WebSocket\n(Stream, Record, Scenes)"]
+    H --> L["🔊 NAudio\n(Soundboard)"]
+    H --> M["⏱ Floating Timer\n& HUD Overlay"]
+```
+
 1. **USB Interception (`WinUsbNative` & `WinUsbHidReader`):** When connected, KeyboardStreamDeck opens the secondary keyboard's WinUSB device interface directly and reads raw HID input reports in a dedicated background loop. Because Windows no longer binds the standard HID keyboard driver to that interface, keystrokes on the secondary keyboard are captured exclusively by the app.
 2. **Key Mapping & Dispatch (`HidKeyMap` & `MacroExecutionEngine`):** Raw HID usage codes are mapped to key names and routed to `MacroExecutionEngine`, which handles Short Press vs. Long Press timing and runs the configured execution mode (`Once`, `Hold`, `Toggle`, `Repeat`, `Sequence`).
 3. **Action Execution:** Steps are executed asynchronously using Windows `SendInput` APIs (for hotkeys/text), native Win32 APIs (for `ClipboardSnippet` and window/mic control), `NAudio` / Windows media APIs (for Soundboard), and WebSockets (for OBS Studio), while `HudOverlayWindow` and `FloatingTimerWindow` provide non-intrusive visual feedback.
