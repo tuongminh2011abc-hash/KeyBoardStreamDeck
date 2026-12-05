@@ -94,11 +94,3 @@ Turn any secondary USB keyboard (such as an external numpad, a spare mechanical 
 This project is my **very first time vibecoding**. I built the entire application in **20 days** using only **Claude Sonnet 4.5**, **Claude Sonnet 5**, and **Gemini 4 Hydrogen** — all on **free accounts**.
 
 Because of that, there are **definitely bugs** and rough edges in this repository. If I have more time in the future, I plan to polish the codebase, fix remaining edge cases, and add more screenshots and documentation — but for now, this is good enough to share!
-
----
-
-## 7. Acknowledgements
-
-- Thanks to **Claude Sonnet 4.5**, **Claude Sonnet 5**, and **Gemini 4 Hydrogen** for helping bring this idea to life.
-- Thanks to the creators of **Zadig / libwdi** and **Inno Setup** for making USB driver setup and Windows packaging accessible.
-- Thank you for checking out **KeyboardStreamDeck**!
