@@ -1,6 +1,11 @@
 <p align="center"><img src="app_runtime_icon.ico" width="96"></p>
 <h1 align="center">KeyboardStreamDeck</h1>
 <p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?style=flat-square&logo=windows" alt="Windows 10/11">
+  <img src="https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet" alt=".NET 8">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License">
+</p>
+<p align="center">
   <a href="#features">Features</a> •
   <a href="#how-to-use">How to Use</a> •
   <a href="#how-it-works">How It Works</a> •
@@ -10,7 +15,9 @@
 
 <p align="center">Turn any secondary USB keyboard into a customizable Stream Deck<br>for Windows — without interfering with your main keyboard</p>
 
-![](docs/images/readme-main-image.png)
+<p align="center">
+  <img src="docs/images/readme-main-image.png" width="850" alt="KeyboardStreamDeck UI">
+</p>
 
 ## Features
 
@@ -39,7 +46,9 @@
 ### Themeable
 Easily switch between **6 curated themes** (**Default**, **Midnight Dark**, **Nordic Frost**, **Cyberpunk Neon**, **Emerald Forest**, and **Warm Espresso**) with instant live preview.
 
-![](docs/images/themes-preview.jpg)
+<p align="center">
+  <img src="docs/images/themes-preview.jpg" width="850" alt="KeyboardStreamDeck Themes">
+</p>
 
 <br>
 
@@ -90,9 +99,27 @@ flowchart LR
 
 <br>
 
+## Build from Source
+
+```powershell
+git clone https://github.com/YOUR_USERNAME/KeyboardStreamDeck.git
+cd KeyboardStreamDeck
+dotnet run
+```
+
+To publish a self-contained build:
+
+```powershell
+dotnet publish -c Release -r win-x64 --self-contained true -o ./publish
+```
+
+<br>
+
 ## Disclaimer
 
-* **Zadig / WinUSB Driver Warning:** Installing WinUSB replaces the standard Windows keyboard driver for the selected USB interface. **Double-check that you select your secondary keyboard** in Zadig — installing WinUSB on your primary keyboard will stop it from typing normally until you revert the driver in Device Manager.
+> [!WARNING]
+> **Zadig / WinUSB Driver Warning:** Installing WinUSB replaces the standard Windows keyboard driver for the selected USB interface. **Double-check that you select your secondary keyboard** in Zadig — installing WinUSB on your primary keyboard will stop it from typing normally until you revert the driver in Device Manager.
+
 * **Administrator Privileges:** Features such as **Rename USB Device** and launching **Zadig** require Administrator privileges.
 * This software is provided **"as is"**, without warranty of any kind.
 
