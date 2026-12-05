@@ -71,19 +71,9 @@ Easily switch between **6 curated themes** (**Default**, **Midnight Dark**, **No
 
 ## How It Works
 
-```mermaid
-flowchart LR
-    A["🎹 Primary Keyboard"] --> B["Windows HID Driver"] --> C["Normal Typing (No Conflict)"]
-    D["⌨️ Secondary USB Keyboard"] --> E["WinUSB Driver (Zadig)"]
-    E --> F["WinUsbHidReader\n(Raw HID Reports)"]
-    F --> G["HidKeyMap\n(Key Mapping)"]
-    G --> H["MacroExecutionEngine\n(Short/Long Press & Modes)"]
-    H --> I["⚡ SendInput\n(Hotkeys & Text)"]
-    H --> J["🖥 Win32 APIs\n(Clipboard, Mic, Window)"]
-    H --> K["🎥 OBS WebSocket\n(Stream, Record, Scenes)"]
-    H --> L["🔊 NAudio\n(Soundboard)"]
-    H --> M["⏱ Floating Timer\n& HUD Overlay"]
-```
+<p align="center">
+  <img src="docs/images/how-it-works.jpg" width="850" alt="How KeyboardStreamDeck Works">
+</p>
 
 1. **USB Interception (`WinUsbNative` & `WinUsbHidReader`):** Opens the secondary keyboard's WinUSB interface directly and reads raw HID input reports in a background loop, bypassing the standard Windows keyboard driver.
 2. **Key Mapping & Dispatch (`HidKeyMap` & `MacroExecutionEngine`):** Maps raw HID usage codes to key names and runs the configured Short/Long Press timing and execution mode.
