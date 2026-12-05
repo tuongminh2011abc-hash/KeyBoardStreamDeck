@@ -1,0 +1,122 @@
+<Window x:Class="KeyboardStreamDeck.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="General Settings" Height="580" Width="430"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource BgPanel}" Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- GUID -->
+        <TextBlock Text="Device GUID (WinUSB Interface):" Foreground="{DynamicResource TextHint}"
+                   FontWeight="SemiBold" Margin="0,0,0,5" Grid.Row="0"/>
+        <TextBox x:Name="TxtGuid" Grid.Row="1" MinHeight="32" Margin="0,0,0,4" FontFamily="Consolas"/>
+        <TextBlock Grid.Row="2" Text="Change if re-plugging USB alters GUID (read from Registry)."
+                   Foreground="{DynamicResource TextHint}" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+        <!-- Target VID / PID -->
+        <TextBlock Text="Target Device (USB VID &amp; PID in Hex):" Foreground="{DynamicResource TextHint}"
+                   FontWeight="SemiBold" Margin="0,0,0,5" Grid.Row="3"/>
+        <Grid Grid.Row="4" Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="VID (Hex):" FontSize="10" Foreground="{DynamicResource TextHint}" Margin="0,0,0,2"/>
+                <TextBox x:Name="TxtVid" MinHeight="30" FontFamily="Consolas"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="PID (Hex):" FontSize="10" Foreground="{DynamicResource TextHint}" Margin="0,0,0,2"/>
+                <TextBox x:Name="TxtPid" MinHeight="30" FontFamily="Consolas"/>
+            </StackPanel>
+        </Grid>
+        <TextBlock Grid.Row="5" Text="Default Logitech: 046D : C31C. Change if using another numpad."
+                   Foreground="{DynamicResource TextHint}" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+        <!-- Long press -->
+        <TextBlock Text="Long-press threshold (ms):" Foreground="{DynamicResource TextHint}"
+                   FontWeight="SemiBold" Margin="0,0,0,5" Grid.Row="6"/>
+        <TextBox x:Name="TxtLongPressThreshold" Grid.Row="7" MinHeight="32" Margin="0,0,0,4"/>
+        <TextBlock Grid.Row="8" Text="Holding a key longer than this duration (50-5000ms) triggers Long-press."
+                   Foreground="{DynamicResource TextHint}" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+        <!-- Rename USB Device -->
+        <Border Grid.Row="9"
+                BorderBrush="{DynamicResource BorderLight}"
+                BorderThickness="1" CornerRadius="6"
+                Padding="12,10" Margin="0,0,0,8">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="🔌 Rename USB Device"
+                               FontWeight="SemiBold" FontSize="13"/>
+                    <TextBlock x:Name="TxtRenameDeviceHint"
+                               Text="Assign a friendly name to each USB keyboard."
+                               Foreground="{DynamicResource TextHint}"
+                               FontSize="10" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Button DockPanel.Dock="Right"
+                        Content="Open →"
+                        Style="{StaticResource ToolbarButtonStyle}"
+                        VerticalAlignment="Center"
+                        Padding="12,6"
+                        Click="BtnOpenRenameDevice_Click"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Zadig shortcut -->
+        <Border Grid.Row="10"
+                BorderBrush="{DynamicResource BorderLight}"
+                BorderThickness="1" CornerRadius="6"
+                Padding="12,10" Margin="0,0,0,4">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock Text="⚡ Zadig (WinUSB Driver Tool)"
+                               FontWeight="SemiBold" FontSize="13"/>
+                    <TextBlock x:Name="TxtZadigStatus"
+                               Text="No Zadig.exe linked."
+                               Foreground="{DynamicResource TextHint}"
+                               FontSize="10" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+                <Button x:Name="BtnZadigAction"
+                        DockPanel.Dock="Right"
+                        Content="Add Zadig"
+                        Style="{StaticResource ToolbarButtonStyle}"
+                        VerticalAlignment="Center"
+                        Padding="12,6"
+                        Click="BtnZadigAction_Click"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Error -->
+        <TextBlock x:Name="TxtError" Grid.Row="11" Text="" Foreground="{DynamicResource AccentRed}"
+                   FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="Collapsed"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="13" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" Width="80" Height="30" Margin="0,0,10,0"
+                    Style="{StaticResource ToolbarButtonStyle}"
+                    Click="BtnCancel_Click"/>
+            <Button Content="✅ Save" Width="100" Height="30" IsDefault="True"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Click="BtnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

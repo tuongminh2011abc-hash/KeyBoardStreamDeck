@@ -1,0 +1,30 @@
+<Window x:Class="KeyboardStreamDeck.RenameDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Rename Profile" Height="170" Width="360"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource BgPanel}" Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TxtLabel" Text="New profile name:" Foreground="{DynamicResource TextHint}" Margin="0,0,0,8"/>
+
+        <TextBox x:Name="TxtNewName" Grid.Row="1" Height="30" Padding="6,0"
+                 FontSize="13" VerticalContentAlignment="Center"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button x:Name="BtnCancel" Content="Cancel" Width="80" Height="30" Margin="0,0,10,0"
+                    Style="{StaticResource ToolbarButtonStyle}"
+                    Click="BtnCancel_Click"/>
+            <Button x:Name="BtnSave" Content="✅ Save" Width="100" Height="30" IsDefault="True"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Click="BtnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

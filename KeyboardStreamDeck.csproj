@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <!-- ── Bật cả WPF lẫn WinForms để dùng NotifyIcon từ WinForms ── -->
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <!-- ── Icon hiển thị trên file EXE và Taskbar ── -->
+    <ApplicationIcon>icon_chinhthuc.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- ── Cấu hình PublishSingleFile (dùng khi dotnet publish) ── -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishReadyToRun>true</PublishReadyToRun>
+
+    <!-- ── Loại bỏ file không cần khi publish ── -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- Tắt nén: file exe to hơn nhưng không cần giải nén ra temp mỗi lần
+         khởi động, giúp autostart nhanh hơn đáng kể (đặc biệt khi ổ đĩa
+         "lạnh" lúc mới boot máy). -->
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Dùng tên file RIÊNG (app_runtime_icon.ico) khác với ApplicationIcon
+         (icon_chinhthuc.ico) để tránh xung đột ngầm trong publish pipeline
+         khi PublishSingleFile=true — đây là 1 edge case đã biết của .NET SDK
+         khi 2 Content item cùng nội dung icon nhưng khác mục đích bị gộp nhầm. -->
+    <Content Include="app_runtime_icon.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Chỉ giữ Newtonsoft.Json nếu vẫn dùng ở đâu đó,
+         MacroConfig.cs đã dùng System.Text.Json nên không cần thiết.
+         Xóa SharpHook và WindowsInput vì không còn dùng hook/NuGet input nữa. -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+  </ItemGroup>
+
+  <!-- ── Xóa reference AutoHotInterception cũ (không còn dùng) ── -->
+
+  <!-- ── Đặt App.xaml là ApplicationDefinition thay vì Program.cs ── -->
+  <!-- WPF tự generate entry point từ App.xaml, không cần Program.cs nữa -->
+
+</Project>
